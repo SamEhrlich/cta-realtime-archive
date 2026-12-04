@@ -76,7 +76,7 @@ def flush(part_start: int) -> None:
     if not rows["fetch_ts"]:
         return
     t = datetime.fromtimestamp(part_start, CHICAGO)
-    path = STAGING / t.strftime("%Y-%m-%d") / f"part-{t.strftime('%H%M%S')}-{part_start}.parquet"
+    path = STAGING / t.strftime("%Y-%m-%d") / f"part-{t.strftime('%H%M%S')}-{int(time.time())}.parquet"  # write time keeps a restart from overwriting
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
     pq.write_table(pa.table(rows, schema=SCHEMA), tmp, compression="zstd")
